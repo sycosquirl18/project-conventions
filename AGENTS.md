@@ -3,17 +3,22 @@
 Protect secrets and preserve unrelated work.
 Get authorization before changing access, incurring costs, opening PRs, pushing, merging, publishing, or deploying.
 
-Read only the indicated sections for every matching row.
-Revisit the table if scope changes.
+Read only the sections matching your task.
+Revisit the table when scope changes, not for files you merely inspect or tests you only run.
 
 | When | Read |
 | --- | --- |
 | Any task | [Working here](README.md#working-here) for local rules and commands, plus the nearest relevant README. |
 | Before editing | [Scope and approvals](repository-rules.md#scope-and-approvals) and [trust and privacy](repository-rules.md#trust-and-privacy). Identify required checks. |
-| Writing or reviewing code | [Factoring](coding-conventions.md#factoring-and-organization), [style](coding-conventions.md#style), and [type safety](coding-conventions.md#type-safety-and-linting) as applicable to the language. |
-| Moving or sharing code | [Mechanisms and policy](coding-conventions.md#mechanisms-and-policy), [extraction](coding-conventions.md#completing-an-extraction). |
+| Data or generated files | Source and regeneration steps in the owning README, if applicable. |
+| Writing or reviewing code | [Style](coding-conventions.md#style); [type safety](coding-conventions.md#type-safety-and-linting) for TypeScript, validation, or lint. |
+| Module structure or dependency wiring | [Factoring](coding-conventions.md#factoring-and-organization). |
+| Sharing code | [Mechanisms and policy](coding-conventions.md#mechanisms-and-policy). |
+| Code moves, extractions, or helper replacements | [Consumer and test migration](coding-conventions.md#completing-an-extraction). |
 | UI, async work, or resources | [State, rendering and lifetime](coding-conventions.md#state-rendering-and-lifetime). |
-| Behavior changes or tests | [Test layer](testing-conventions.md#choose-the-lowest-layer), [cases](testing-conventions.md#cover-distinctions-not-permutations), then relevant sections on interfaces, fixtures, timing, smoke tests, or placement. |
-| Docs, public APIs, or folder structure | [Ownership](documentation-conventions.md#ownership-and-scope), [maintenance](documentation-conventions.md#editing-and-maintenance), and for APIs, [source comments](documentation-conventions.md#source-comments). |
+| Behavior changes or tests | [Cases](testing-conventions.md#cover-distinctions-not-permutations); [layer](testing-conventions.md#choose-the-lowest-layer) for new or moved tests, plus relevant sections on interfaces, fixtures, timing, smoke tests, or placement. |
+| Prose edits | [Maintenance](documentation-conventions.md#editing-and-maintenance). |
+| New or reorganized docs or folders | [Ownership](documentation-conventions.md#ownership-and-scope). |
+| Public APIs or code comments | [Source comments](documentation-conventions.md#source-comments). |
 | Pausing or resuming work | [Session handoff](repository-rules.md#work-across-sessions). |
 | Commits, PRs, releases, or handoffs | [Delivery](repository-rules.md#delivery) and the project's procedure. |

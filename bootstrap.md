@@ -12,7 +12,7 @@ Resolve the requested revision of `sycosquirl18/project-conventions` (default `m
 Before replacing a file, move local guidance to the project README or owning docs.
 Stop and ask if moving it would change its meaning, scope, or how tools find it.
 
-Copy only these files, unchanged, to the same paths in the target:
+Copy only these files to the same paths, unchanged except for the target's line endings:
 
 - [AGENTS.md](AGENTS.md)
 - [.github/copilot-instructions.md](.github/copilot-instructions.md)
@@ -24,6 +24,9 @@ Copy only these files, unchanged, to the same paths in the target:
 ## Set up the project
 
 Use the existing or requested stack and respect project approvals.
+Exclude the root `AGENTS.md` from formatting, not other checks, to preserve its pinned table.
+For Biome, append `!AGENTS.md` to `formatter.includes` or use `["**", "!AGENTS.md"]` if unset.
+
 The following defaults apply **only to empty projects with no specified stack**.
 
 Use npm with a lockfile and configure strict TypeScript, [Biome](coding-conventions.md#style), and [Vitest](testing-conventions.md#repository-placement) locally.
@@ -45,15 +48,16 @@ Provide these facts or in-project links, not another task table:
 - Purpose, constraints, and where responsibilities live, linking to [folder READMEs](documentation-conventions.md#ownership-and-scope) as needed.
 - Prerequisites, fresh-checkout setup, and how to run locally without production access.
 - Commands and working directories for focused and full checks, plus when to enable deferred checks.
-- Local exceptions, approval requirements, and handoff procedure.
+- Only project-specific exceptions, approvals, and handoff steps; link to the [shared rules](repository-rules.md) for the rest.
 
 Record `Conventions: sycosquirl18/project-conventions@<commit>` on one line using the full commit ID.
 This is the refresh base, not a runtime dependency.
 
 ## Refresh an existing snapshot
 
-Compare all six local files with the recorded commit.
-If the commit is unavailable or any file is missing or modified, stop and resolve the discrepancy with the owner.
+Compare all six working files and any staged versions with the recorded commit.
+Use Git-normalized content, ignoring only CRLF/LF differences.
+If the commit is unavailable or a file is missing or changed, stop and resolve it with the owner.
 
 Update the six files and recorded commit together.
 Adapt local docs as needed without changing project decisions, scaffolding, or tools.

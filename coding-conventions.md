@@ -4,7 +4,6 @@
 
 Prefer extending an existing mechanism, even with a small explicit constraint, over duplicating it.
 Within scope, favor clear designs over obsolete internal aliases, wrappers, or layouts.
-Preserve user data, saved formats, public APIs, and deployment contracts unless explicitly changing them.
 
 Read environment settings and select services at the application entry point.
 Pass each feature only the values and capabilities it needs.
@@ -44,7 +43,8 @@ Ending a browser wait doesn't prove server cancellation; starting a download doe
 
 ## Completing an extraction
 
-Migrate all equivalent consumers in scope, remove duplicates, and document exceptions.
+Migrate in-scope consumers and their tests to the replacement without weakening assertions.
+Remove duplicates and internal wrappers kept solely for old tests; document intentional exceptions.
 Preserve public module URLs with pure re-exports when needed; new callers import the owner.
 [Test the shared contract](testing-conventions.md#choose-the-lowest-layer) deterministically.
 Keep consumer tests only for distinct wiring or lifetime behavior.

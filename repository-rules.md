@@ -3,7 +3,8 @@
 ## Scope and approvals
 
 Keep changes focused and use the simplest design that meets the need.
-Update [docs and source comments](documentation-conventions.md#editing-and-maintenance) alongside behavior.
+Preserve user data, saved formats, public APIs, and deployment contracts unless explicitly changing them.
+Update affected docs and source comments alongside behavior.
 Decide low-impact details yourself and complete safe, useful subsets where possible.
 Ask when plausible outcomes differ materially.
 Investigate vague bug reports and fix only evidence-backed defects.
