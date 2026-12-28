@@ -1,18 +1,18 @@
 # Bootstrap a project
 
-Work in the target project, not in this conventions repository.
-Start with the target's existing instructions and files.
-Preserve its behavior, tools, and local constraints.
-Initialization does not authorize publishing, deploying, or changing infrastructure.
+Change only the target project.
+Read its instructions first and preserve its behavior, tools, and constraints.
+Setup does not authorize publication, deployment, or infrastructure changes.
+
+If a conventions revision is recorded, skip installation and setup; [refresh](#refresh-an-existing-snapshot) only on request.
+Resolve the requested revision of `sycosquirl18/project-conventions` (default `main`) to one commit for this procedure and all six files.
 
 ## Install a local snapshot
 
-Resolve the requested revision of `sycosquirl18/project-conventions` (default: `main`) to a commit once.
-Use that commit for this procedure and all six files below.
-If the project already records a revision, skip installation and setup.
-Only [refresh the snapshot](#refresh-an-existing-snapshot) on request.
+Before replacing a file, move local guidance to the project README or owning docs.
+Stop and ask if moving it would change its meaning, scope, or how tools find it.
 
-Copy these files unchanged to the same paths relative to the target root:
+Copy only these files, unchanged, to the same paths in the target:
 
 - [AGENTS.md](AGENTS.md)
 - [.github/copilot-instructions.md](.github/copilot-instructions.md)
@@ -21,55 +21,39 @@ Copy these files unchanged to the same paths relative to the target root:
 - [documentation-conventions.md](documentation-conventions.md)
 - [testing-conventions.md](testing-conventions.md)
 
-Do not copy this document or the kit's README.
-If a destination already contains local guidance, preserve it in the target's README or owning docs before replacing the file.
-If moving it would change its meaning, scope, or how a tool discovers it, stop and ask rather than overwrite it.
-
 ## Set up the project
 
-Use the requested stack or the one already present.
-Do not install a parallel toolchain to make an existing project match these defaults.
+Use the existing or requested stack and respect project approvals.
+The following defaults apply **only to empty projects with no specified stack**.
 
-For an empty project with no other direction, the requested setup is an npm project with a lockfile and three development tools: strict TypeScript, Biome, and Vitest.
-Keep their configuration in the project and respect any existing approval requirements.
-Use the [coding conventions](coding-conventions.md#style) for formatting and the [testing conventions](testing-conventions.md#repository-placement) for test placement.
-Keep application code in `src/` unless the chosen stack dictates otherwise.
-Do not add a framework, sample application, or hosting setup without a reason.
+Use npm with a lockfile and configure strict TypeScript, [Biome](coding-conventions.md#style), and [Vitest](testing-conventions.md#repository-placement) locally.
+Use `src/` for application code.
+Skip placeholder code and tests, sample apps, and unnecessary frameworks or hosting.
 
-Give the default TypeScript project non-interactive scripts:
+Define non-interactive scripts:
 
-- `npm run check` runs `biome check` without rewriting files.
-- `npm run typecheck` runs `tsc --noEmit`.
-- `npm test` runs `vitest run`, accepting a file filter after `--`.
-- `npm run verify` runs the applicable checks together.
-
-Include typechecking in `verify` with the first source file and tests with the first test file.
-Do not invent placeholder code or passing tests for an empty project.
+- `npm run check`: `biome check` (read-only).
+- `npm run typecheck`: `tsc --noEmit`.
+- `npm test`: `vitest run` (filter with `npm test -- <file>`).
+- `npm run verify`: run `check`, adding `typecheck` with the first source file and `test` with the first test file.
 
 ## Write the project's own README
 
-Add a short `## Working here` section to the root `README.md`.
-This is the local entry point used by [AGENTS.md](AGENTS.md), not another routing table.
-Include the following facts directly or link to their authoritative locations **inside the project**:
+Add `## Working here` to the root `README.md`.
+Provide these facts or in-project links, not another task table:
 
-- What the project does, its important constraints, and where the main responsibilities live.
-- Prerequisites, setup from a fresh checkout, and how to run locally without production access.
-- The actual commands and working directories for a focused check and the full required checks.
-  If a check isn't applicable yet, say when it should join `verify`.
-- Project-specific exceptions, how to hand off changes, and which actions need approval.
-  If no integration procedure exists, leave changes for review.
+- Purpose, constraints, and where responsibilities live, linking to [folder READMEs](documentation-conventions.md#ownership-and-scope) as needed.
+- Prerequisites, fresh-checkout setup, and how to run locally without production access.
+- Commands and working directories for focused and full checks, plus when to enable deferred checks.
+- Local exceptions, approval requirements, and handoff procedure.
 
-Record `Conventions: sycosquirl18/project-conventions@<commit>` on one line with the full resolved commit ID.
-That line identifies the update base; it is not a runtime instruction to fetch anything.
-Keep local decisions outside the six shared files.
-Add [folder READMEs](documentation-conventions.md#ownership-and-scope) as meaningful boundaries appear.
+Record `Conventions: sycosquirl18/project-conventions@<commit>` on one line using the full commit ID.
+This is the refresh base, not a runtime dependency.
 
 ## Refresh an existing snapshot
 
-Only refresh on request.
-Compare the project's shared files with the recorded source commit before replacing them.
-If the base is unavailable or a local file was changed or removed, flag the difference and resolve it with the owner first.
+Compare all six local files with the recorded commit.
+If the commit is unavailable or any file is missing or modified, stop and resolve the discrepancy with the owner.
 
-Apply the new snapshot as a set, adapting the project's `Working here` section and local procedures where needed.
-Preserve project-specific decisions and update the recorded commit alongside the files.
-Refreshing conventions is not a request to re-scaffold the application or switch tools.
+Update the six files and recorded commit together.
+Adapt local docs as needed without changing project decisions, scaffolding, or tools.

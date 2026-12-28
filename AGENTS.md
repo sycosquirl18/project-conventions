@@ -1,19 +1,19 @@
 # Start here
 
-Preserve unrelated work and protect secrets.
-Do not change access, incur costs, merge, push, publish, or deploy without authorization.
+Protect secrets and preserve unrelated work.
+Get authorization before changing access, incurring costs, opening PRs, pushing, merging, publishing, or deploying.
 
-Follow every matching row, revisiting the table if the scope changes.
-Read the relevant sections, not every linked document.
+Read only the indicated sections for every matching row.
+Revisit the table if scope changes.
 
 | When | Read |
 | --- | --- |
-| Any task | [Working here](README.md#working-here) for purpose, boundaries, commands, and local exceptions. Find the behavior and read the nearest README that owns it. |
-| Changing files | [Scope and approvals](repository-rules.md#scope-and-approvals) and [trust and privacy](repository-rules.md#trust-and-privacy). Identify the required checks before editing. |
-| Writing or reviewing code | [Factoring](coding-conventions.md#factoring-and-organization), [style](coding-conventions.md#style), and [type safety](coding-conventions.md#type-safety-and-linting). |
-| Moving code or sharing it across features | [Mechanisms and policy](coding-conventions.md#mechanisms-and-policy) and [completing an extraction](coding-conventions.md#completing-an-extraction). Check affected consumers. |
-| UI, asynchronous work, or resources | [State, rendering and lifetime](coding-conventions.md#state-rendering-and-lifetime). |
-| Behavior changes, test writing, or test review | [Test layer](testing-conventions.md#choose-the-lowest-layer) and [cases](testing-conventions.md#cover-distinctions-not-permutations), then the relevant sections on interfaces, fixtures, timing, or browser checks. |
-| Docs, public APIs, or folder structure | [Ownership](documentation-conventions.md#ownership-and-scope) and [maintenance](documentation-conventions.md#editing-and-maintenance). For APIs, also read [source comments](documentation-conventions.md#source-comments). |
-| Pausing or resuming unfinished work | [Session handoff](repository-rules.md#work-across-sessions) and the task branch's `handoff.md`, if present. |
-| Commits, PRs, releases, or other handoffs | [Delivery](repository-rules.md#delivery) and the project's procedure. Reading a procedure does not authorize it. |
+| Any task | [Working here](README.md#working-here) for local rules and commands, plus the nearest relevant README. |
+| Before editing | [Scope and approvals](repository-rules.md#scope-and-approvals) and [trust and privacy](repository-rules.md#trust-and-privacy). Identify required checks. |
+| Writing or reviewing code | [Factoring](coding-conventions.md#factoring-and-organization), [style](coding-conventions.md#style), and [type safety](coding-conventions.md#type-safety-and-linting) as applicable to the language. |
+| Moving or sharing code | [Mechanisms and policy](coding-conventions.md#mechanisms-and-policy), [extraction](coding-conventions.md#completing-an-extraction). |
+| UI, async work, or resources | [State, rendering and lifetime](coding-conventions.md#state-rendering-and-lifetime). |
+| Behavior changes or tests | [Test layer](testing-conventions.md#choose-the-lowest-layer), [cases](testing-conventions.md#cover-distinctions-not-permutations), then relevant sections on interfaces, fixtures, timing, smoke tests, or placement. |
+| Docs, public APIs, or folder structure | [Ownership](documentation-conventions.md#ownership-and-scope), [maintenance](documentation-conventions.md#editing-and-maintenance), and for APIs, [source comments](documentation-conventions.md#source-comments). |
+| Pausing or resuming work | [Session handoff](repository-rules.md#work-across-sessions). |
+| Commits, PRs, releases, or handoffs | [Delivery](repository-rules.md#delivery) and the project's procedure. |
