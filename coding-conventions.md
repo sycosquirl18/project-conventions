@@ -1,12 +1,20 @@
 # Coding conventions
 
-Follow the [repository rules](repository-rules.md) for approval boundaries and the project's tooling documentation for compiler or tool-specific exceptions.
+Use the project's declared toolchain and [local exceptions](README.md#working-here).
+Apply language-specific advice only where relevant.
 
 ## Factoring and organization
 
 Prefer extending an existing mechanism over introducing another one, even when a small, explicit constraint keeps the shared design simpler.
 Factor recurring concepts, not just identical lines: consumers can share an invalidation lifecycle while retaining different controls and renderers.
 Keep abstractions tied to concrete callers and preserve their distinct error, timing, and cleanup contracts.
+
+Within the scope of the change, prefer the clearest current design.
+Don't keep internal aliases, wrappers, or obsolete layouts solely for familiarity.
+Preserve user data, saved formats, public APIs, and deployment contracts unless a change is explicitly intended.
+
+Read environment settings and choose external services at the application's entry point.
+Pass each feature only the values and capabilities it needs.
 
 1. Each module is scoped to a single domain or concept.
    When two factorings are otherwise equal, prefer the smaller one.
@@ -61,7 +69,10 @@ Passing the combined checks does not substitute for auditing concurrent features
 ## Style
 
 - Files are named in kebab-case.
-- Biome is the formatting source of truth; indentation uses tabs, with EditorConfig and VS Code workspace settings configured to match.
+- Default to Biome with tabs for TypeScript.
+  Keep editor settings consistent with the project's formatter.
+- Generally put public declarations before private helpers so a reader can find the module's interface quickly.
+  Respect initialization order; don't reorder unrelated code.
 - Use named exports in maintained modules.
   Tool-required configuration entry points may use their conventional default export.
 - Don't export unless necessary.
@@ -81,10 +92,16 @@ Passing the combined checks does not substitute for auditing concurrent features
   Treat new compiler errors as design feedback rather than something to cast around.
 - Do not use `any`.
   Prefer `unknown` at untrusted boundaries, then narrow with guards or sanitizers.
+- **Trust the types.**
+  Validate untrusted inputs at the boundary, then rely on the resulting types.
+  Don't add defensive branches for states the type excludes.
+  If a state really is possible, correct the type or the boundary; check only the remaining constraints the type cannot express.
 - Avoid casts.
   When a cast is necessary at a JSON, DOM, or protocol boundary, keep it local and use the narrowest useful type.
 - Do not use non-null assertions.
-  Check for `undefined` or `null`, provide a safe default, or throw an explicit error when missing data means corruption.
+  Handle missing data where the type permits it.
+- Prefer `undefined` for absence.
+  Keep `null` when it has a distinct meaning or an external contract requires it.
 - Avoid truthiness checks for non-boolean values.
   Use `value !== undefined`, `value !== null`, `text !== ""`, or `items.length === 0` so the accepted states are visible.
 - Prefer the most precise language feature for the job, within reason.
@@ -94,15 +111,6 @@ Passing the combined checks does not substitute for auditing concurrent features
   If Biome suggests literal dot access for those keys, keep TypeScript strictness and use a named key constant when needed.
 - When forwarding between two discriminated unions, pick the fields you need explicitly rather than spreading the inbound message.
   TypeScript only drops excess properties on fresh object literals, so `{ kind: "out", ...inbound }` can silently overwrite the discriminant if `inbound` carries its own `kind`.
-- Discriminated dispatchers use `switch (msg.kind)` with a `default` branch that checks `msg satisfies never` and throws an explicit error.
-  Missing cases should fail at compile time and unexpected kinds should surface as runtime errors instead of silent drops.
-
-## Documentation
-
-Follow the [documentation conventions](documentation-conventions.md) for fact ownership, folder READMEs, navigation, source comments, and deletion of stale material.
-
-## Testing
-
-Follow the [testing conventions](testing-conventions.md) when adding, changing, or reviewing tests.
-They cover unit-first design, testable interfaces, synthetic data, deterministic execution, shared patterns, nonredundant coverage, and exceptional smoke tests.
-Use the project's validation procedure for commands and required checks; transpilation is not typechecking.
+- Make discriminated dispatch exhaustive at compile time, for example with `msg satisfies never` after handling every case.
+  Reject unknown message kinds at the untrusted input boundary.
+- Typecheck separately from linting and running tests; transpilation is not typechecking.

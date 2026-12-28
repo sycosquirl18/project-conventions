@@ -1,34 +1,27 @@
 # Project conventions
 
-Shared guidance for people and coding agents working on TypeScript projects.
-This repository contains only the guidance, not an application or a toolchain.
+**Initializing a project from this URL?** Follow [bootstrap.md](bootstrap.md) and make changes only in the target project.
 
-## Before changing anything
+Give a coding agent working in the target this prompt:
 
-Read the [repository rules](repository-rules.md), [coding conventions](coding-conventions.md), and [documentation conventions](documentation-conventions.md).
-Follow the [testing conventions](testing-conventions.md) when adding, changing, or reviewing tests.
-Use the [local-first delivery flow](repository-rules.md#deliver-locally-first) unless the owner requests a different handoff.
+> Initialize this project according to the conventions at https://github.com/sycosquirl18/project-conventions.
 
-Use the project's README to find the owning folders, architecture, tools, and required checks for the task.
+An empty project defaults to strict TypeScript, Biome, and Vitest unless you specify another stack.
+Existing projects keep their tools and local instructions.
 
-## Use in another project
+## Returning to a project
 
-Keep [AGENTS.md](AGENTS.md) and [.github/copilot-instructions.md](.github/copilot-instructions.md) at the same paths in the project.
-If either file already exists, merge the pointers rather than replacing local instructions.
-Keep the project's own README and choose how it should reach the four guides:
+Start with **that project's** `AGENTS.md`.
+Its shared table tells you which conventions apply; `Working here` in its README tells you where the work belongs and how to run and verify it.
+All required guidance lives in the checkout, not in this URL, a previous conversation, or an agent's private memory.
 
-- **Copy:** Copy the four linked guides into the project root and add the [Before changing anything](#before-changing-anything) section to the project README.
-  The relative links will work offline.
-  Copied files need an explicit update when these conventions change.
-- **Reference:** Add the following line to the project README instead.
-  The link follows `main`; replace `main` with a commit SHA to pin a revision.
+Updates are deliberate: ask the agent to [refresh the project's snapshot](bootstrap.md#refresh-an-existing-snapshot) from this repository.
 
-```markdown
-Before making changes, follow the [shared project conventions](https://github.com/sycosquirl18/project-conventions/blob/main/README.md#before-changing-anything).
-```
+## Working here
 
-## What stays local
+This repository is the source for the [shared instructions](AGENTS.md) and the [bootstrap procedure](bootstrap.md).
+Change the shared guides here, not in individual copies.
+Keep the table and the project layout described by the bootstrap procedure in sync.
 
-The project README should explain what the project does and how to set it up, run it, and validate changes.
-Link to the owning documents for system boundaries, local exceptions, delivery targets, and operational procedures.
-Keep those details in the project so the shared guides can be updated without overwriting them.
+This is a documentation-only project with no dependencies, build, or test runner.
+Leave changes for review unless the owner requests publication.
