@@ -48,12 +48,15 @@ Bound native waits: subscribe before triggering an event or wait for observable 
 
 Fix flaky tests at the cause or move the logic to a controllable layer.
 Don't mask failures with blanket retries, inflated timeouts, skipped assertions, or disabled isolation.
+Profile startup, environment setup and imports before tuning workers.
 Keep benchmarks separate from routine tests.
 
 ## Keep very few higher-layer smoke tests
 
 Keep one small path per distinct boundary and test policy and error cases in-process.
 Use isolated profiles, local services, and existing builds, never production credentials or live providers.
+Bound concurrency to independent groups and preserve isolation, coverage, and failure reporting.
+Keep it opt-in until measurements show it's faster and reliable under load.
 
 Before adding or keeping a heavy test at risk of timing out under load, justify it to the owner.
 Explain the regression, why cheaper checks won't catch it, resource costs, and remaining risk.

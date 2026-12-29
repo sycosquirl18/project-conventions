@@ -24,21 +24,26 @@ Copy only these files to the same paths, unchanged except for the target's line 
 ## Set up the project
 
 Use the existing or requested stack and respect project approvals.
+Prefer supported native runtimes and tools over emulation.
+Compare architectures with separate locked installs, not shared binaries or global changes.
 Exclude the root `AGENTS.md` from formatting, not other checks, to preserve its pinned table.
 For Biome, append `!AGENTS.md` to `formatter.includes` or use `["**", "!AGENTS.md"]` if unset.
 
 The following defaults apply **only to empty projects with no specified stack**.
 
 Use npm with a lockfile and configure strict TypeScript, [Biome](coding-conventions.md#style), and [Vitest](testing-conventions.md#repository-placement) locally.
+Ignore `node_modules/` and set `incremental: true` and `tsBuildInfoFile: "node_modules/.cache/tsconfig.tsbuildinfo"` in `compilerOptions`.
 Use `src/` for application code.
 Skip placeholder code and tests, sample apps, and unnecessary frameworks or hosting.
 
 Define non-interactive scripts:
 
-- `npm run check`: `biome check` (read-only).
+- `npm run check`: `biome check` without a fixed `.` so `npm run check -- <files>` narrows the read-only check.
 - `npm run typecheck`: `tsc --noEmit`.
 - `npm test`: `vitest run` (filter with `npm test -- <file>`).
 - `npm run verify`: run `check`, adding `typecheck` with the first source file and `test` with the first test file.
+
+Compose scripts so each check runs once per verification, even when standalone builds also typecheck.
 
 ## Write the project's own README
 
@@ -47,7 +52,7 @@ Provide these facts or in-project links, not another task table:
 
 - Purpose, constraints, and where responsibilities live, linking to [folder READMEs](documentation-conventions.md#ownership-and-scope) as needed.
 - Prerequisites, fresh-checkout setup, and how to run locally without production access.
-- Commands and working directories for focused and full checks, plus when to enable deferred checks.
+- Commands and working directories for [validation](repository-rules.md#validation), including when to widen scope or enable deferred checks.
 - Only project-specific exceptions, approvals, and handoff steps; link to the [shared rules](repository-rules.md) for the rest.
 
 Record `Conventions: sycosquirl18/project-conventions@<commit>` on one line using the full commit ID.

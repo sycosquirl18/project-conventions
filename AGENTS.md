@@ -9,7 +9,7 @@ Revisit the table when scope changes, not for files you merely inspect or tests 
 | When | Read |
 | --- | --- |
 | Any task | [Working here](README.md#working-here) for local rules and commands, plus the nearest relevant README. |
-| Before editing | [Scope and approvals](repository-rules.md#scope-and-approvals) and [trust and privacy](repository-rules.md#trust-and-privacy). Identify required checks. |
+| Before editing | [Scope and approvals](repository-rules.md#scope-and-approvals), [trust and privacy](repository-rules.md#trust-and-privacy), and [validation](repository-rules.md#validation). |
 | Data or generated files | Source and regeneration steps in the owning README, if applicable. |
 | Writing or reviewing code | [Style](coding-conventions.md#style); [type safety](coding-conventions.md#type-safety-and-linting) for TypeScript, validation, or lint. |
 | Module structure or dependency wiring | [Factoring](coding-conventions.md#factoring-and-organization). |

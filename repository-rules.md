@@ -30,6 +30,14 @@ Enforce access at the resource boundary, not just in the UI.
 Make an explicit privacy decision before adding persistence, including autosave.
 On failure, preserve user input, report errors accessibly, and never imply success.
 
+## Validation
+
+Identify the project's required checks before editing.
+Batch related edits, then check touched files and run focused tests.
+Confirm the affected behavior, including consumers and integration boundaries.
+Widen coverage on failures or uncertain scope.
+Avoid repeating passing checks on unchanged inputs unless required by the delivery gate.
+
 ## Work across sessions
 
 Only when deliberately pausing unfinished work, leave a brief `handoff.md` at the task branch root.
@@ -39,7 +47,7 @@ When finished, move lasting decisions to their owning docs and remove the note.
 
 ## Delivery
 
-Run the project's checks and report limitations honestly.
+Run the project's full required gate on the delivery revision and report limitations honestly.
 Never suppress diagnostics, weaken assertions, or claim unrun checks passed.
 
 Follow the project's handoff procedure; leave changes for review unless authorized to integrate.
