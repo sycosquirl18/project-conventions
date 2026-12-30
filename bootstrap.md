@@ -50,7 +50,7 @@ Compose scripts so each check runs once per verification, even when standalone b
 Add `## Working here` to the root `README.md`.
 Provide these facts or in-project links, not another task table:
 
-- Purpose, constraints, and where responsibilities live, linking to [folder READMEs](documentation-conventions.md#ownership-and-scope) as needed.
+- Purpose, constraints, and how to find [owning READMEs](documentation-conventions.md#ownership-and-scope) and shared boundaries.
 - Prerequisites, fresh-checkout setup, and how to run locally without production access.
 - Commands and working directories for [validation](repository-rules.md#validation), including when to widen scope or enable deferred checks.
 - Only project-specific exceptions, approvals, and handoff steps; link to the [shared rules](repository-rules.md) for the rest.

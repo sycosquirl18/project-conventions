@@ -8,12 +8,12 @@ Revisit the table when scope changes, not for files you merely inspect or tests 
 
 | When | Read |
 | --- | --- |
-| Any task | [Working here](README.md#working-here) for local rules and commands, plus the nearest relevant README. |
+| Any task | Start at [Working here](README.md#working-here) and follow READMEs down to the owning folder, applying relevant parent rules and skipping unrelated siblings. |
 | Before editing | [Scope and approvals](repository-rules.md#scope-and-approvals), [trust and privacy](repository-rules.md#trust-and-privacy), and [validation](repository-rules.md#validation). |
 | Data or generated files | Source and regeneration steps in the owning README, if applicable. |
 | Writing or reviewing code | [Style](coding-conventions.md#style); [type safety](coding-conventions.md#type-safety-and-linting) for TypeScript, validation, or lint. |
 | Module structure or dependency wiring | [Factoring](coding-conventions.md#factoring-and-organization). |
-| Sharing code | [Mechanisms and policy](coding-conventions.md#mechanisms-and-policy). |
+| Sharing code or changing a shared contract | [Mechanisms and policy](coding-conventions.md#mechanisms-and-policy); trace affected consumers across folders and read their local guidance. |
 | Code moves, extractions, or helper replacements | [Consumer and test migration](coding-conventions.md#completing-an-extraction). |
 | UI, async work, or resources | [State, rendering and lifetime](coding-conventions.md#state-rendering-and-lifetime). |
 | Behavior changes or tests | [Cases](testing-conventions.md#cover-distinctions-not-permutations); [layer](testing-conventions.md#choose-the-lowest-layer) for new or moved tests, plus relevant sections on interfaces, fixtures, timing, smoke tests, or placement. |
